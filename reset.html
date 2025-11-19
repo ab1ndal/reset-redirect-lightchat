@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <p style="font-family: sans-serif;">Redirecting...</p>
+
+  <script>
+    // Extract everything after '#'
+    const hash = window.location.hash.substring(1);
+
+    // Destination is your Streamlit app reset handler
+    const target = "https://nyachat.streamlit.app/auth";
+
+    // Redirect with query parameters instead of hash
+    if (hash) {
+      window.location.href = `${target}?${hash}`;
+    } else {
+      // No hash present; fallback to app root
+      window.location.href = target;
+    }
+  </script>
+</body>
+</html>
